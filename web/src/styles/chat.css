@@ -1,0 +1,81 @@
+.chat-shell { display: flex; flex-direction: column; background: var(--sidebar); height: 100%; overflow-wrap: anywhere; min-width: 0 }
+.chat-head { display: flex; align-items: center; gap: 10px; padding: calc(14px + env(safe-area-inset-top)) 14px 12px 17px; border-bottom: 1px solid var(--rule) }
+.chat-head > div { flex: 1 }
+.chat-head small { display: block; margin-top: 1px }
+.chat-head strong { font-size: 15px; font-weight: 630 }
+.conversation-picker, .model-picker { display: flex; align-items: center; justify-content: space-between; position: relative; border-radius: 7px; min-width: 0 }
+.conversation-picker { margin: 12px 14px 4px; background: var(--surface); color: var(--secondary) }
+.conversation-picker svg.lucide, .model-picker svg.lucide { pointer-events: none; position: absolute; width: 15px; height: 15px; color: var(--muted) }
+.conversation-picker svg:first-child, .model-picker svg:first-child { left: 10px }
+.conversation-picker svg:last-child, .model-picker svg:last-child { right: 9px }
+.conversation-picker select, .model-picker select { appearance: none; padding: 8px 32px 8px 33px; font-size: 12px; min-height: 36px; background: transparent; font-weight: 500 }
+.model-picker select { border-color: transparent; padding-left: 29px; padding-right: 25px; min-height: 32px }
+.model-picker select:hover { background: var(--hover) }
+.model-picker svg:first-child { left: 7px }
+.model-picker svg:last-child { right: 5px }
+.model-picker { color: var(--secondary) }
+.chat-history { flex: 1; display: flex; flex-direction: column; gap: 20px; padding: 16px; min-height: 0 }
+.chat-intro { margin: auto; display: flex; flex-direction: column; gap: 9px; align-items: center; text-align: center; max-width: 320px; padding: 8px 2px }
+.chat-intro .mascot { width: 119px; height: 94px; margin-bottom: 6px }
+.chat-intro h3 { font-size: 17px; letter-spacing: -.026em }
+.chat-intro p { font-size: 13px; max-width: 255px; color: var(--muted) }
+.chat-suggestions { display: grid; gap: 8px; margin-top: 12px }
+.chat-suggestions button { display: flex; align-items: center; gap: 8px; color: var(--secondary); font-size: 12px; font-weight: 470; text-align: left; border-radius: 9px; padding: 10px; background: var(--surface); border: 1px solid var(--edge) }
+.chat-suggestions svg.lucide { width: 14px; height: 14px; color: var(--accent) }
+.chat-suggestions button:hover { border-color: var(--accent); color: var(--text) }
+.message { font-size: 13px; padding: 0 2px; color: var(--text) }
+.message header { display: flex; align-items: center; gap: 7px; margin-bottom: 7px }
+.message header strong { font-size: 13px }
+.message header time { font-size: 10px; margin-left: auto }
+.message .mascot { width: 27px; height: 27px }
+.message .copy-text { opacity: .7 }
+.message .copy-text:focus-within, .message .copy-text:hover { opacity: 1 }
+.message.user p { background: var(--raised); color: var(--text); padding: 11px 13px; border-radius: 12px 3px 12px 12px }
+.message.assistant .prose { color: var(--text); font-size: 13px }
+.message.assistant .prose h1, .message.assistant .prose h2 { font-size: 15px }
+.message footer { font: 10px var(--mono); color: var(--subtle); margin-top: 10px }
+.pending { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted) }
+.chat-bottom { padding: 9px 14px calc(12px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: minmax(0,1fr); gap: 9px }
+.chat-bottom .notice { font-size: 12px; padding: 9px 11px; max-height: 20dvh; overflow-y: auto }
+.composer { padding: 12px 10px 10px; background: var(--surface); border: 1px solid var(--edge); border-radius: 14px }
+.composer textarea { display: block; padding: 3px 4px; font-size: 13px; background: transparent; min-height: 48px; max-height: 26dvh; resize: none; font-weight: 420; border: 0 }
+.composer-bar { display: flex; align-items: center; gap: 7px; justify-content: space-between; margin-top: 7px }
+.composer-bar small { font-family: var(--mono); font-size: 10px }
+.composer-bar .model-picker { max-width: min(187px,70%) }
+.composer-bar .icon-btn { border-radius: 10px }
+.chat-hint { font-size: 10.5px; text-align: center }
+@media (pointer:coarse) {
+  .composer textarea { font-size: 16px }
+  .conversation-picker select, .model-picker select { min-height: 40px; font-size: 14px }
+}
+@media (max-height: 580px) {
+  .chat-head { padding-block: 7px }
+  .chat-head small, .chat-hint, .chat-intro .mascot { display:none }
+  .chat-bottom { padding-block: 5px }
+  .composer { padding-block: 5px }
+  .composer textarea { min-height: 32px }
+  .composer-bar { margin-top: 2px }
+}
+
+.context-sources { display: grid; gap: 5px; margin-top: 14px; border-top: 1px solid var(--rule); padding-top: 11px }
+.context-sources > strong { font-size: 12px }
+.context-sources > p { margin-bottom: 3px; font-size: 12px; color: var(--muted); line-height: 1.45 }
+.context-sources button { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 9px; border: 1px solid var(--rule); background: var(--surface) }
+.context-sources button:hover:not(:disabled) { border-color: var(--accent); background: var(--raised) }
+.context-sources button > svg { color: var(--accent) }
+.context-sources button > span { min-width: 0; font-size: 12px }
+.context-sources button strong { font-weight: 540; overflow-wrap: anywhere }
+.context-sources button small { display: block; margin-top: 2px }
+.excerpt-hint { margin-bottom: 12px }
+.excerpt-hint .text-link { margin-left: 6px }
+.openai-review > .dialog-body { height: auto; padding: clamp(16px, 2vw, 26px) }
+.openai-review .form { gap: 13px }
+.openai-review .dialog-heading { margin-bottom: 12px }
+.review-payload { border: 1px solid var(--edge); border-radius: 10px; background: var(--bg) }
+.review-payload details + details { border-top: 1px solid var(--edge) }
+.review-payload summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; list-style: none; cursor: pointer; padding: 11px 13px; font-weight: 550 }
+.review-payload summary::-webkit-details-marker { display: none }
+.review-payload summary:hover { color: var(--accent) }
+.review-payload details[open] summary svg { transform: rotate(180deg) }
+.review-payload pre { overflow: auto; max-height: min(28dvh, 238px); padding: 0 13px 13px; font-weight: 420; line-height: 1.65; color: var(--secondary); unicode-bidi: plaintext }
+.review-payload pre:focus-visible { outline-offset: -2px }

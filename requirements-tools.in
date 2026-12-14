@@ -1,0 +1,5 @@
+# Parsers de dados locais. Nenhuma extensão executável, chamada de IA ou OCR remoto.
+beautifulsoup4==4.15.0
+defusedxml==0.7.1
+networkx==3.7
+pypdf==7.3.1

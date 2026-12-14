@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../web/public/brand/face.svg">
+<title>moki. | Roteiro de avaliação da V1</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#121412;--ink:#f1f2e8;--secondary:#bbc3b6;--line:#343a30;--accent:#d7f03a;--panel:#1a1e19}
+body{margin:0 auto;padding:0 5%;max-width:1330px;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--base);color:var(--ink)}
+a{color:var(--accent);text-underline-offset:4px}a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+nav,footer,.brand,header,.row{display:flex;align-items:center;gap:22px}nav,footer{padding:24px 0;flex-wrap:wrap}nav{border-bottom:1px solid var(--line)}
+.brand{gap:8px;margin-right:auto;color:var(--ink);font-size:1.8rem;font-weight:800;letter-spacing:-.07em}.brand img{width:42px}.brand i{margin-left:-8px;color:var(--accent);font-style:normal}
+nav a{font-size:.9rem;color:var(--secondary);text-decoration:none}nav a:hover,footer a:hover{color:var(--ink)}
+header{padding:66px 0;justify-content:space-between}header>div{max-width:700px}header img{width:100%;max-height:275px}header figure{margin:0;width:29%;background:radial-gradient(circle closest-side,#c6e343 0 80%,#d7f03a20 81% 86%,transparent 87%)}
+h1,h2,h3{line-height:1.07;letter-spacing:-.04em;margin:.4em 0}h1{font-size:clamp(2.8rem,6.2vw,5.45rem)}h1 span{color:var(--accent)}
+h2{font-size:clamp(2.1rem,3.7vw,3.5rem);margin:0 0 20px}h3{font-size:1.4rem;letter-spacing:-.025em}
+.eyebrow,code,.count{font:500 .81rem/1.55 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:var(--accent)}
+code{display:inline-block;letter-spacing:0;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;max-width:100%;overflow-wrap:anywhere}
+p{color:var(--secondary);max-width:72ch}strong{color:var(--ink)}section{padding:52px 0;border-top:1px solid var(--line)}
+.screen img,.row img{width:100%;display:block;border:1px solid var(--line);border-radius:12px}img{max-width:100%}
+.row{align-items:flex-start;justify-content:space-between;margin:40px 0 0}.row a{width:51%;flex-shrink:0}.row article{width:44%;padding-top:12px}
+ol{list-style:none;padding:0;counter-reset:item}li{border-bottom:1px solid var(--line);padding:20px 0 20px 54px;position:relative;counter-increment:item;color:var(--secondary)}
+li:before{content:counter(item,decimal-leading-zero);color:var(--accent);font:500 17px ui-monospace,Menlo,monospace;position:absolute;left:8px}
+details{border:1px solid var(--line);border-radius:12px;margin:15px 0;padding:16px 20px;background:var(--panel)}
+summary{cursor:pointer;font-weight:600}summary span{float:right;font-size:.84rem;color:var(--secondary);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}.grid.mobile{grid-template-columns:repeat(6,1fr)}
+.grid a{display:block;color:var(--ink);font-size:.87rem;text-decoration:none}.grid img{width:100%;display:block;border:1px solid var(--line);border-radius:7px;margin-bottom:8px}.grid a:hover img,.screen:hover img,.row a:hover img{border-color:var(--accent)}
+footer{border-top:1px solid var(--line);font-size:.87rem;color:var(--secondary)}footer span{margin-right:auto}
+@media(max-width:780px){.row{flex-direction:column;gap:10px}.row article,.row a{width:100%}header img{display:none}header figure{display:none}header,section{padding:32px 0}.grid,.grid.mobile{grid-template-columns:repeat(2,minmax(0,1fr))}nav{gap:15px}.brand{width:100%}summary span{float:none;margin-left:6px}}
+@media(max-width:440px){.grid:not(.mobile){grid-template-columns:1fr}footer{gap:13px}.grid{gap:14px}details{padding:14px}.row{margin-top:20px}}
+</style>
+</head>
+<body>
+<nav aria-label="Nesta página">
+<div class="brand"><img src="../web/public/brand/face.svg" alt="">moki<i>.</i></div>
+<a href="#roteiro">Roteiro</a><a href="#galeria">Capturas</a><a href="#dados">Privacidade</a>
+</nav>
+<header>
+<div><div class="eyebrow">MISSION CONTROL &nbsp; / &nbsp; V1 LOCAL</div>
+<h1>Qual é a data da segunda coleta<span>?</span></h1>
+<p>O boletim e a ata do projeto Horizonte contam histórias diferentes. Use este exemplo fictício para conferir como o Moki trabalha, da leitura dos arquivos à revisão das conclusões.</p>
+<p>Na pasta Moki da Mesa, dê dois cliques em <strong>Abrir Moki.command</strong>. Para abrir pelo Terminal, execute</p>
+<code>cd ~/Desktop/Moki &amp;&amp; ./scripts/iniciar.sh</code></div>
+<figure><img src="../web/public/brand/search.svg" alt="Moki com uma lupa"></figure>
+</header>
+<main>
+<a class="screen" href="testing/screenshots/01-inicio.png"><img src="testing/screenshots/01-inicio.png" alt="Mission Control com ações de criar um projeto e explorar o exemplo"></a>
+<section id="roteiro">
+<h2>Investigue o caso</h2>
+<ol>
+<li>Escolha <strong>Explorar exemplo</strong>. A operação lê dois documentos e guarda uma amostra de configuração para o laboratório. Abra <strong>Operações</strong> e pause a análise. Volte a <strong>Início</strong>, recarregue a página e use <strong>Operações em aberto</strong> para voltar à etapa pausada. Escolha <strong>Retomar</strong>.</li>
+<li>Em <strong>Evidências</strong>, abra <strong>Datas a conciliar</strong>. Compare a linha 5 de boletim.txt com a linha 4 de ata.md. A primeira prevê o dia 18 e a segunda indica o dia 21 de novembro. Nenhum dos dois trechos especifica o ano. Qual documento confirma um calendário definitivo?</li>
+<li>Em <strong>Grafo</strong>, selecione Projeto Horizonte. Na conversa, escolha <strong>IA local</strong> e pergunte “Quem financia o Projeto Horizonte? Cite a fonte.” Confira Fundação Lume em boletim.txt usando o atalho de contexto abaixo da resposta.</li>
+<li>Em <strong>Nova operação</strong>, selecione os dois textos. Use “Qual a divergência nas datas da coleta?” como objetivo e “Comparar boletim e ata” como critério. Marque <strong>Síntese com IA local</strong> e <strong>Revisão crítica</strong>. Abra o relatório, confira as inferências e use <strong>Baixar .md</strong> para guardar uma cópia.</li>
+<li>Para o laboratório, crie outra operação. Escolha <strong>Auditoria defensiva</strong>, selecione apenas headers.json do exemplo e confirme a autorização da amostra. O perfil deve pedir revisão do prazo de Strict-Transport-Security em um de quatro controles.</li>
+</ol>
+<div class="row"><article>
+<div class="eyebrow">DUAS FONTES &nbsp; / &nbsp; UMA DÚVIDA</div>
+<h3>O que ainda precisa de confirmação?</h3>
+<p>As duas datas podem representar uma mudança de calendário. O Moki sinaliza a diferença e preserva os documentos. Registre sua explicação em <strong>Registrar hipótese</strong> e indique o que falta verificar com a coordenação.</p>
+<p>Use <strong>⌘ K</strong> para buscar e <strong>⌘ J</strong> para abrir a conversa.</p>
+</article><a href="testing/screenshots/04-divergencia.png"><img src="testing/screenshots/04-divergencia.png" alt="A inferência mostra as duas datas e permite abrir cada documento"></a></div>
+</section>
+<section id="galeria">
+<h2>Conheça o espaço</h2>
+<p>Estas 26 capturas mostram o mesmo caso em uma base de teste separada. As respostas e os custos exibidos são dessa base. Selecione uma imagem para ver em tamanho original.</p>
+<details open><summary>Pesquisa e análise <span>9 imagens</span></summary><div class="grid">
+<a href="testing/screenshots/01-inicio.png"><img src="testing/screenshots/01-inicio.png" alt="">Tela inicial</a>
+<a href="testing/screenshots/02-operacao.png"><img src="testing/screenshots/02-operacao.png" alt="">Plano em andamento</a>
+<a href="testing/screenshots/03-projeto.png"><img src="testing/screenshots/03-projeto.png" alt="">Projeto e conversa</a>
+<a href="testing/screenshots/03-trecho.png"><img src="testing/screenshots/03-trecho.png" alt="">Trecho fornecido ao modelo</a>
+<a href="testing/screenshots/04-evidencias.png"><img src="testing/screenshots/04-evidencias.png" alt="">Evidências do projeto</a>
+<a href="testing/screenshots/04-divergencia.png"><img src="testing/screenshots/04-divergencia.png" alt="">Duas datas a conferir</a>
+<a href="testing/screenshots/05-grafo.png"><img src="testing/screenshots/05-grafo.png" alt="">Grafo de relações</a>
+<a href="testing/screenshots/06-arquivos.png"><img src="testing/screenshots/06-arquivos.png" alt="">Arquivos originais</a>
+<a href="testing/screenshots/08-contexto.png"><img src="testing/screenshots/08-contexto.png" alt="">Contexto e memória</a>
+</div></details>
+<details open><summary>Operações e recursos <span>10 imagens</span></summary><div class="grid">
+<a href="testing/screenshots/02-fila.png"><img src="testing/screenshots/02-fila.png" alt="">Operações em aberto</a>
+<a href="testing/screenshots/07-laboratorio.png"><img src="testing/screenshots/07-laboratorio.png" alt="">Autorização do laboratório</a>
+<a href="testing/screenshots/08-relatorio.png"><img src="testing/screenshots/08-relatorio.png" alt="">Relatório defensivo</a>
+<a href="testing/screenshots/08-plano-ia.png"><img src="testing/screenshots/08-plano-ia.png" alt="">Planejamento com IA local</a>
+<a href="testing/screenshots/08-resultado-ia.png"><img src="testing/screenshots/08-resultado-ia.png" alt="">Execução e tempos</a>
+<a href="testing/screenshots/08-relatorio-ia.png"><img src="testing/screenshots/08-relatorio-ia.png" alt="">Síntese e revisão crítica</a>
+<a href="testing/screenshots/08-atividade.png"><img src="testing/screenshots/08-atividade.png" alt="">Histórico de atividades</a>
+<a href="testing/screenshots/08-tema-claro.png"><img src="testing/screenshots/08-tema-claro.png" alt="">Tema claro</a>
+<a href="testing/screenshots/09-ferramentas.png"><img src="testing/screenshots/09-ferramentas.png" alt="">Catálogo de ferramentas</a>
+<a href="testing/screenshots/10-recursos.png"><img src="testing/screenshots/10-recursos.png" alt="">Consumo e limites</a>
+</div></details>
+<details open><summary>Em telas de celular <span>7 imagens</span></summary><div class="grid mobile">
+<a href="testing/screenshots/01-inicio-celular.png"><img src="testing/screenshots/01-inicio-celular.png" alt="">Primeira visita</a>
+<a href="testing/screenshots/02-fila-celular.png"><img src="testing/screenshots/02-fila-celular.png" alt="">Operações em aberto</a>
+<a href="testing/screenshots/11-celular.png"><img src="testing/screenshots/11-celular.png" alt="">Projetos</a>
+<a href="testing/screenshots/12-celular-overview.png"><img src="testing/screenshots/12-celular-overview.png" alt="">Visão geral</a>
+<a href="testing/screenshots/12-celular-chat.png"><img src="testing/screenshots/12-celular-chat.png" alt="">Conversa</a>
+<a href="testing/screenshots/12-celular-evidence.png"><img src="testing/screenshots/12-celular-evidence.png" alt="">Evidências</a>
+<a href="testing/screenshots/12-celular-graph.png"><img src="testing/screenshots/12-celular-graph.png" alt="">Grafo</a>
+</div></details>
+</section>
+<section id="dados"><h2>Antes de usar seus dados</h2>
+<p><strong>O roteiro funciona sem enviar dados à OpenAI.</strong> A opção local usa a GPU do Mac. A opção externa exige uma prévia e autorização a cada envio. A consulta à NASA é opcional e separada.</p>
+<p>Confira a sincronização da Mesa e a proteção do disco. Não importe chaves nem credenciais. Os documentos e as cópias ficam no disco local sem criptografia adicional do Moki.</p>
+<p>O fechamento de uma aba mantém o serviço em segundo plano. Para parar o serviço, execute na pasta Moki</p>
+<code>./scripts/encerrar.sh</code>
+</section>
+</main>
+<footer><span>moki. &nbsp; Stay curious.</span><a href="DELIVERY.md">Entrega</a><a href="TEST_REPORT.md">Testes</a><a href="KNOWN_ISSUES.md">Limitações</a><a href="API_USAGE.md">Consumo</a></footer>
+</body>
+</html>

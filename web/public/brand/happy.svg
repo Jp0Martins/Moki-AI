@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 128" stroke="#0b0b0e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#514f56">
+<title>Moki comemorando</title>
+<path d="M64 83Q32 92 28 55L7 60Q16 115 66 108M91 83Q118 77 123 42L143 49Q136 97 88 105"/>
+<path d="M48 124L54 43L102 40L94 124"/>
+<path d="M38 38Q39 24 49 18Q59 6 66 25L87 22Q102 3 104 22Q122 22 113 45Q100 80 72 79Q42 80 38 38Z"/>
+<path d="M48 47Q79 64 105 38Q91 69 72 68Q56 67 48 47Z" fill="#955967"/>
+<g fill="#d7f03a"><ellipse cx="40" cy="42" rx="15" ry="13"/><ellipse cx="109" cy="34" rx="15" ry="13"/><path stroke="none" d="M13 4l3 10 9 3-9 3-3 10-3-10-9-3 9-3ZM134 6l3 9 8 3-8 3-3 9-3-9-8-3 8-3Z"/></g>
+<g fill="none"><path d="M33 44q7-12 14-1M102 36q7-12 14-1"/></g>
+</svg>

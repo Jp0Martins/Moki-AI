@@ -1,0 +1,506 @@
+{
+  "target": "Fortinet",
+  "started_at": "2026-12-12T18:56:00.171Z",
+  "rounds": [
+    {
+      "number": 1,
+      "status": "completed",
+      "requests": 22,
+      "items": 199,
+      "notes": [
+        "GDELT · Cobertura de 3 meses · Fortinet · volume diário: A fonte pediu para reduzir a frequência de consultas. Nova tentativa na próxima rodada.",
+        "GDELT · Cobertura de 3 meses · Fortinet · tom da cobertura: A fonte pediu para reduzir a frequência de consultas. Nova tentativa na próxima rodada.",
+        "A síntese da IA não passou na conferência de citações e valores. Mantive os julgamentos determinísticos."
+      ],
+      "steps": [
+        {
+          "name": "Conferir a autorização da rodada 1",
+          "status": "completed",
+          "summary": "Rodada 1 autorizada: 14 coletas e até 23 consultas."
+        },
+        {
+          "name": "Coletar · Wikidata · Fortinet",
+          "status": "completed",
+          "summary": "1 itens · 1 novos · 0 alterados · 3 consultas"
+        },
+        {
+          "name": "Coletar · Wikipedia · Fortinet · inglês",
+          "status": "completed",
+          "summary": "1 itens · 1 novos · 0 alterados · 1 consultas"
+        },
+        {
+          "name": "Coletar · Wikipedia · Fortinet · português",
+          "status": "completed",
+          "summary": "1 itens · 1 novos · 0 alterados · 1 consultas"
+        },
+        {
+          "name": "Coletar · RDAP · registro de domínios · fortinet.com",
+          "status": "completed",
+          "summary": "1 itens · 1 novos · 0 alterados · 1 consultas"
+        },
+        {
+          "name": "Coletar · Internet Archive · Wayback · fortinet.com",
+          "status": "completed",
+          "summary": "1 itens · 1 novos · 0 alterados · 2 consultas"
+        },
+        {
+          "name": "Coletar · CISA KEV · Fortinet",
+          "status": "completed",
+          "summary": "34 itens · 34 novos · 0 alterados · 1 consultas"
+        },
+        {
+          "name": "Coletar · NVD · NIST · Fortinet",
+          "status": "completed",
+          "summary": "41 itens · 41 novos · 0 alterados · 2 consultas"
+        },
+        {
+          "name": "Coletar · NVD · NIST · FortiOS",
+          "status": "completed",
+          "summary": "17 itens · 11 novos · 0 alterados · 2 consultas"
+        },
+        {
+          "name": "Coletar · NVD · NIST · FortiManager",
+          "status": "completed",
+          "summary": "41 itens · 34 novos · 0 alterados · 2 consultas"
+        },
+        {
+          "name": "Coletar · FIRST · EPSS · CVEs coletados na rodada",
+          "status": "completed",
+          "summary": "1 itens · 1 novos · 0 alterados · 1 consultas"
+        },
+        {
+          "name": "Coletar · GDELT · Cobertura de 3 meses · Fortinet",
+          "status": "completed",
+          "summary": "30 itens · 30 novos · 0 alterados · 3 consultas"
+        },
+        {
+          "name": "Coletar · Hacker News · Fortinet",
+          "status": "completed",
+          "summary": "20 itens · 20 novos · 0 alterados · 1 consultas"
+        },
+        {
+          "name": "Coletar · Feeds oficiais indicados · filestore.fortinet.com",
+          "status": "completed",
+          "summary": "20 itens · 20 novos · 0 alterados · 1 consultas"
+        },
+        {
+          "name": "Coletar · OpenAlex · Fortinet",
+          "status": "completed",
+          "summary": "3 itens · 3 novos · 0 alterados · 1 consultas"
+        },
+        {
+          "name": "Graduar fontes, cruzar fatos e avaliar requisitos",
+          "status": "completed",
+          "summary": "7 de 7 requisitos respondidos · 5 indicadores · 55 entidades"
+        },
+        {
+          "name": "Redigir síntese com IA local e conferir citações",
+          "status": "failed",
+          "summary": "A síntese da IA não passou na conferência de citações e valores. Mantive os julgamentos determinísticos."
+        },
+        {
+          "name": "Emitir o produto de inteligência da rodada",
+          "status": "completed",
+          "summary": "Produto de inteligência emitido. Próxima rodada agendada."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "status": "completed",
+      "requests": 22,
+      "items": 210,
+      "notes": [
+        "GDELT · Cobertura de 3 meses · Fortinet · lista de artigos de 3 meses: A fonte pediu para reduzir a frequência de consultas. Nova tentativa na próxima rodada.",
+        "GDELT · Cobertura de 3 meses · Fortinet · Artigos obtidos pela API de contexto do GDELT (últimas 72 h).",
+        "GDELT · Cobertura de 3 meses · Fortinet · volume diário: A fonte pediu para reduzir a frequência de consultas. Nova tentativa na próxima rodada.",
+        "A síntese da IA não passou na conferência de citações e valores. Mantive os julgamentos determinísticos."
+      ],
+      "steps": [
+        {
+          "name": "Conferir a autorização da rodada 2",
+          "status": "completed",
+          "summary": "Rodada 2 autorizada: 14 coletas e até 23 consultas."
+        },
+        {
+          "name": "Coletar · Wikidata · Fortinet",
+          "status": "completed",
+          "summary": "1 itens · 0 novos · 0 alterados · 3 consultas"
+        },
+        {
+          "name": "Coletar · Wikipedia · Fortinet · inglês",
+          "status": "completed",
+          "summary": "1 itens · 0 novos · 0 alterados · 1 consultas"
+        },
+        {
+          "name": "Coletar · Wikipedia · Fortinet · português",
+          "status": "completed",
+          "summary": "1 itens · 0 novos · 0 alterados · 1 consultas"
+        },
+        {
+          "name": "Coletar · RDAP · registro de domínios · fortinet.com",
+          "status": "completed",
+          "summary": "1 itens · 0 novos · 0 alterados · 1 consultas"
+        },
+        {
+          "name": "Coletar · Internet Archive · Wayback · fortinet.com",
+          "status": "completed",
+          "summary": "1 itens · 0 novos · 0 alterados · 2 consultas"
+        },
+        {
+          "name": "Coletar · CISA KEV · Fortinet",
+          "status": "completed",
+          "summary": "34 itens · 0 novos · 0 alterados · 0 consultas"
+        },
+        {
+          "name": "Coletar · NVD · NIST · Fortinet",
+          "status": "completed",
+          "summary": "41 itens · 0 novos · 0 alterados · 2 consultas"
+        },
+        {
+          "name": "Coletar · NVD · NIST · FortiOS",
+          "status": "completed",
+          "summary": "17 itens · 0 novos · 0 alterados · 2 consultas"
+        },
+        {
+          "name": "Coletar · NVD · NIST · FortiManager",
+          "status": "completed",
+          "summary": "41 itens · 0 novos · 0 alterados · 2 consultas"
+        },
+        {
+          "name": "Coletar · FIRST · EPSS · CVEs coletados na rodada",
+          "status": "completed",
+          "summary": "1 itens · 0 novos · 0 alterados · 1 consultas"
+        },
+        {
+          "name": "Coletar · GDELT · Cobertura de 3 meses · Fortinet",
+          "status": "completed",
+          "summary": "11 itens · 11 novos · 0 alterados · 4 consultas"
+        },
+        {
+          "name": "Coletar · Hacker News · Fortinet",
+          "status": "completed",
+          "summary": "20 itens · 0 novos · 0 alterados · 1 consultas"
+        },
+        {
+          "name": "Coletar · Feeds oficiais indicados · filestore.fortinet.com",
+          "status": "completed",
+          "summary": "20 itens · 0 novos · 0 alterados · 1 consultas"
+        },
+        {
+          "name": "Coletar · OpenAlex · Fortinet",
+          "status": "completed",
+          "summary": "3 itens · 0 novos · 0 alterados · 1 consultas"
+        },
+        {
+          "name": "Graduar fontes, cruzar fatos e avaliar requisitos",
+          "status": "completed",
+          "summary": "7 de 7 requisitos respondidos · 7 indicadores · 56 entidades"
+        },
+        {
+          "name": "Redigir síntese com IA local e conferir citações",
+          "status": "failed",
+          "summary": "A síntese da IA não passou na conferência de citações e valores. Mantive os julgamentos determinísticos."
+        },
+        {
+          "name": "Emitir o produto de inteligência da rodada",
+          "status": "completed",
+          "summary": "Produto de inteligência emitido. Missão concluída."
+        }
+      ]
+    }
+  ],
+  "restart": {
+    "steps_before": 4,
+    "at": "2026-12-12T18:58:46.362Z",
+    "resumed_at": "2026-12-12T19:00:54.260Z"
+  },
+  "mission_id": "d54bfd96-6299-478b-a18c-add3975c2c8b",
+  "finished_at": "2026-12-12T19:00:59.270Z",
+  "status": "completed",
+  "stop_reason": "2 de 2 rodadas concluídas.",
+  "requests": 44,
+  "max_requests": 46,
+  "items": 210,
+  "versions": 0,
+  "alerts": 12,
+  "providers": {
+    "epss": 1,
+    "feed": 20,
+    "gdelt_doc": 41,
+    "hackernews": 20,
+    "kev": 34,
+    "nvd": 86,
+    "openalex": 3,
+    "rdap": 1,
+    "wayback": 1,
+    "wikidata": 1,
+    "wikipedia": 2
+  },
+  "grades": {
+    "A": 121,
+    "B": 25,
+    "C": 44,
+    "D": 20
+  },
+  "requirements": [
+    {
+      "id": "perfil",
+      "status": "answered",
+      "likelihood": "chance equilibrada",
+      "confidence": "baixa"
+    },
+    {
+      "id": "presenca",
+      "status": "answered",
+      "likelihood": "quase certo",
+      "confidence": "alta"
+    },
+    {
+      "id": "exposicao",
+      "status": "answered",
+      "likelihood": "muito provável",
+      "confidence": "moderada"
+    },
+    {
+      "id": "cobertura",
+      "status": "answered",
+      "likelihood": "muito provável",
+      "confidence": "moderada"
+    },
+    {
+      "id": "contrainteligencia",
+      "status": "answered",
+      "likelihood": "muito provável",
+      "confidence": "moderada"
+    },
+    {
+      "id": "pir1",
+      "status": "answered",
+      "likelihood": "muito provável",
+      "confidence": "moderada"
+    },
+    {
+      "id": "pir2",
+      "status": "answered",
+      "likelihood": "provável",
+      "confidence": "moderada"
+    }
+  ],
+  "indicators": [
+    {
+      "type": "exploração ativa",
+      "severity": "high",
+      "text": "14 vulnerabilidades do KEV têm uso conhecido em ransomware."
+    },
+    {
+      "type": "exploração ativa",
+      "severity": "high",
+      "text": "3 vulnerabilidades foram incluídas no KEV nos últimos 90 dias."
+    },
+    {
+      "type": "probabilidade de exploração",
+      "severity": "medium",
+      "text": "19 CVEs têm EPSS igual ou acima de 50%."
+    },
+    {
+      "type": "reprodução",
+      "severity": "medium",
+      "text": "2 fontes repetem quase o mesmo texto (Court Rejects AI Access to Cisco, Fortinet Source Code). Tratadas como uma só origem."
+    },
+    {
+      "type": "reprodução",
+      "severity": "medium",
+      "text": "2 fontes repetem quase o mesmo texto (This Unstoppable Cybersecurity ETF Has Obliterated the S&P 500 in 2026, but Is It Still a ). Tratadas como uma só origem."
+    },
+    {
+      "type": "reprodução",
+      "severity": "medium",
+      "text": "21 fontes repetem quase o mesmo texto (The U . S . government is investigating Iranian ties to as many as 50 hacked commercial ve). Tratadas como uma só origem."
+    },
+    {
+      "type": "fonte única",
+      "severity": "low",
+      "text": "Sem confirmação independente: fundação, país, sede. Wikidata e Wikipedia contam como uma só família de fontes."
+    }
+  ],
+  "exposure": {
+    "kev": 33,
+    "ransomware": 14,
+    "kev_recent": 3,
+    "critical": 16,
+    "epss_high": 19
+  },
+  "entities": 56,
+  "edges": 63,
+  "profile": [
+    {
+      "key": "DNSSEC",
+      "value": "inativo",
+      "contradiction": false
+    },
+    {
+      "key": "bolsa de valores",
+      "value": "NASDAQ",
+      "contradiction": false
+    },
+    {
+      "key": "captura arquivada mais recente",
+      "value": "2026-12-11",
+      "contradiction": false
+    },
+    {
+      "key": "forma jurídica",
+      "value": "Delaware corporation",
+      "contradiction": false
+    },
+    {
+      "key": "funcionários",
+      "value": "15.109 (2025)",
+      "contradiction": false
+    },
+    {
+      "key": "fundação",
+      "value": "2000",
+      "contradiction": false
+    },
+    {
+      "key": "instância de",
+      "value": "negócio",
+      "contradiction": false
+    },
+    {
+      "key": "lucro líquido",
+      "value": "8,0 milhões dólar americano (2015)",
+      "contradiction": false
+    },
+    {
+      "key": "parte de",
+      "value": "S&P 500",
+      "contradiction": false
+    },
+    {
+      "key": "país",
+      "value": "Estados Unidos",
+      "contradiction": false
+    },
+    {
+      "key": "primeira captura arquivada",
+      "value": "2002-01-12",
+      "contradiction": false
+    },
+    {
+      "key": "receita",
+      "value": "1,0 bilhões dólar americano (2015)",
+      "contradiction": false
+    },
+    {
+      "key": "registrador",
+      "value": "MarkMonitor Inc.",
+      "contradiction": false
+    },
+    {
+      "key": "registro do domínio",
+      "value": "2001-02-16",
+      "contradiction": false
+    },
+    {
+      "key": "sede",
+      "value": "Sunnyvale",
+      "contradiction": false
+    },
+    {
+      "key": "servidores de nomes",
+      "value": "ns-a1.fortinet.com, ns-o1.fortinet.com, ns3.fortinet.com, ns4.fortinet.com",
+      "contradiction": false
+    },
+    {
+      "key": "setor",
+      "value": "segurança de computadores",
+      "contradiction": false
+    },
+    {
+      "key": "site oficial",
+      "value": "www.fortinet.com",
+      "contradiction": false
+    },
+    {
+      "key": "status do domínio",
+      "value": "client delete prohibited, client transfer prohibited, client update prohibited, server delete prohibited, server transfer prohibited, server update prohibited",
+      "contradiction": false
+    },
+    {
+      "key": "última alteração do domínio",
+      "value": "2026-09-10",
+      "contradiction": false
+    }
+  ],
+  "ach": {
+    "favored": 0,
+    "scores": [
+      {
+        "hypothesis": "As vulnerabilidades exploradas da Fortinet concentram-se no FortiOS",
+        "inconsistency": 0,
+        "support": 14
+      },
+      {
+        "hypothesis": "As vulnerabilidades exploradas da Fortinet distribuem-se por vários produtos",
+        "inconsistency": 0,
+        "support": 7.8
+      }
+    ]
+  },
+  "bluf": "210 itens de 58 famílias de fontes sustentam 7 de 7 requisitos de inteligência sobre Fortinet. É quase certo que ao menos 33 vulnerabilidades ligadas a Fortinet já foram exploradas ativamente, 14 delas em campanhas de ransomware; 3 entraram no catálogo nos últimos 90 dias. É provável que 19 CVEs coletados sejam alvo de exploração nos próximos 30 dias, segundo o modelo EPSS.",
+  "failures": 0,
+  "log": [
+    "18:56:01 Captura 01-inicio",
+    "18:56:03 Captura 02-assistente",
+    "18:56:03 Captura 03-previa-autorizacao",
+    "18:56:03 Missão autorizada d54bfd96",
+    "18:56:08 Captura 04-rodada-em-coleta",
+    "18:56:08 Rodada 1: running 1/18",
+    "18:56:11 Rodada 1: running 2/18",
+    "18:56:14 Rodada 1: running 4/18",
+    "18:56:17 Rodada 1: running 5/18",
+    "18:56:23 Rodada 1: running 6/18",
+    "18:56:26 Rodada 1: running 7/18",
+    "18:56:59 Rodada 1: running 8/18",
+    "18:57:12 Rodada 1: running 9/18",
+    "18:57:21 Rodada 1: running 10/18",
+    "18:57:24 Rodada 1: running 11/18",
+    "18:57:57 Rodada 1: running 13/18",
+    "18:58:03 Rodada 1: running 15/18",
+    "18:58:06 Rodada 1: running 16/18",
+    "18:58:15 Rodada 1: running 17/18",
+    "18:58:18 Rodada 1: completed 18/18",
+    "18:58:22 Captura 05-sintese",
+    "18:58:23 Captura 06-perfil-e-cronologia",
+    "18:58:25 Captura 07-exposicao",
+    "18:58:26 Captura 08-contrainteligencia",
+    "18:58:28 Captura 09-entidades",
+    "18:58:29 Captura 10-hipoteses",
+    "18:58:31 Captura 11-fontes",
+    "18:58:32 Captura 12-rodadas",
+    "18:58:33 Captura 13-produto",
+    "18:58:34 Captura 14-celular-sintese",
+    "18:58:35 Captura 15-celular-exposicao",
+    "18:58:46 Encerrando o servidor no meio da rodada 2 (4 etapas concluídas)",
+    "18:58:48 Servidor encerrado. Reiniciando sobre a mesma base descartável.",
+    "18:58:48 Rodada 2: running 5/18",
+    "18:58:54 Rodada 2: running 6/18",
+    "18:58:58 Rodada 2: running 7/18",
+    "18:59:07 Rodada 2: running 8/18",
+    "18:59:19 Rodada 2: running 9/18",
+    "18:59:34 Rodada 2: running 11/18",
+    "19:00:26 Rodada 2: running 12/18",
+    "19:00:32 Rodada 2: running 13/18",
+    "19:00:35 Rodada 2: running 14/18",
+    "19:00:39 Rodada 2: running 15/18",
+    "19:00:42 Rodada 2: running 16/18",
+    "19:00:51 Rodada 2: running 17/18",
+    "19:00:54 Rodada 2: completed 18/18",
+    "19:00:57 Captura 16-rodadas-apos-reinicio",
+    "19:00:58 Captura 17-sintese-rodada-2",
+    "19:00:59 Captura 18-pagina-inteligencia"
+  ]
+}

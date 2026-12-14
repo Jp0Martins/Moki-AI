@@ -1,0 +1,25 @@
+import { test, expect, button, checkLayout, dialog, seed } from './fixtures'
+
+test.use({ hasTouch: true, viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 })
+
+test('Toque em janela estreita · projeto, gaveta, divergência, fonte e grafo', async ({ page, app }) => {
+  await app.open()
+  await seed(page)
+  await expect(button(page, 'Abrir relatório da última operação')).toBeVisible({ timeout: 22_000 })
+  await button(page, 'Conversar com o Moki').tap()
+  await expect(dialog(page).getByLabel('Mensagem para o Moki')).toBeVisible()
+  await button(page, 'Recolher conversa').tap()
+  await button(page, 'Evidências').tap()
+  await page.getByRole('button', { name: /Datas a conciliar/ }).tap()
+  await checkLayout(page)
+  await button(page, 'ata.md').tap()
+  await expect(dialog(page).locator('.preview')).toContainText('21 de novembro')
+  await checkLayout(page)
+  await dialog(page).getByRole('button', { name: /Fechar/ }).first().tap()
+  await button(page, 'Grafo').tap()
+  await expect(page.locator('.network-canvas canvas').first()).toBeVisible()
+  await checkLayout(page)
+  await button(page, 'Abrir menu').tap()
+  await dialog(page).getByRole('button', { name: 'Início', exact: true }).tap()
+  await expect(button(page, 'Criar projeto').first()).toBeVisible()
+})

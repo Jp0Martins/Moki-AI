@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 180" stroke="#0b0b0e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#514f56">
+<title>Moki investigando</title>
+<path d="M89 135Q40 132 13 70L5 56L14 55L17 45L25 55L34 54Q43 98 82 95M99 30L76 48L84 52L62 68L74 73L53 87L63 93"/>
+<path d="M61 135Q38 138 36 169L60 170Q71 148 84 155L91 170L111 167Q112 144 100 136L126 61Q188 79 213 70Q225 66 202 56L114 15Q98 -4 98 19Q83 12 88 29L92 35Z"/>
+<path d="M112 35L202 70M88 77Q115 56 129 86L117 97Q110 83 96 94" />
+<circle cx="181" cy="49" r="11" fill="#d7f03a"/><circle cx="183" cy="49" r="5" fill="#09090c"/>
+<circle cx="158" cy="45" r="16" fill="#d7f03a"/><circle cx="161" cy="45" r="8" fill="#09090c"/>
+<path d="M124 91L174 84" stroke-width="11"/><circle cx="197" cy="84" r="24" fill="#d7f03a" fill-opacity=".18"/><path d="M186 82q3-8 10-9" fill="none" stroke="#ecf0e4"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 260" fill="#514f56" stroke="#0b0b0e" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
+<title>Moki acenando</title>
+<path d="M65 196Q31 176 28 101L15 105Q1 92 7 80L18 82Q15 66 31 73L41 95Q48 145 70 154"/>
+<path d="M51 95Q28 78 43 69L59 66L64 81Q53 78 65 89L119 88Q137 82 139 56L165 61Q158 102 106 111ZM68 44L54 77L64 76L52 111L61 110L47 144L56 143L45 174L58 174"/>
+<path d="M70 49L50 193Q26 202 20 245L44 248Q58 212 72 217Q93 217 91 234L116 228Q117 206 97 198L114 51Z"/>
+<path d="M55 38Q62 18 76 10Q88 4 84 21L105 19Q128 -1 126 19Q142 18 132 33Q129 65 94 71Q56 71 55 38Z"/>
+<path d="M60 40Q86 80 127 33" fill="none"/>
+<path d="M82 44l2 3m12-4-2 3m-1-17v2" stroke="#27262b"/>
+<g fill="#d7f03a"><ellipse cx="59" cy="36" rx="14" ry="12"/><ellipse cx="128" cy="31" rx="14" ry="12"/></g>
+<g fill="#09090c"><circle cx="60" cy="36" r="6"/><circle cx="127" cy="31" r="6"/></g>
+</svg>

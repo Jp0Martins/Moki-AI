@@ -1,0 +1,47 @@
+/* Abertura: ~4,8 s, saída em 0,65 s. Sem movimento quando o sistema pede movimento reduzido. */
+.splash { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  background: radial-gradient(circle at 50% 42%, #22302a 0%, #151715 62%); color: #f3f1e8; cursor: pointer; overflow: hidden;
+  transition: opacity .6s ease, transform .65s cubic-bezier(.6, 0, .3, 1), filter .6s ease }
+.splash.leaving { opacity: 0; transform: scale(1.06); filter: blur(6px); pointer-events: none }
+.splash-stage { position: relative; width: min(360px, 72vw); aspect-ratio: 1 }
+.splash-orbits { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+.splash-orbits * { transform-box: view-box; transform-origin: 150px 150px }
+.splash .glow { animation: splash-glow 2.4s ease-in-out .3s infinite alternate; opacity: 0 }
+.splash .ring { fill: none; stroke: #eaf4c4; stroke-width: 1; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: .45 }
+.splash .ring-a { stroke-dasharray: 2 3; animation: splash-fade .9s ease .3s forwards, splash-spin 14s linear infinite }
+.splash .ring-b { stroke-dasharray: 100; animation: splash-draw 1.1s cubic-bezier(.5, 0, .2, 1) .35s forwards }
+.splash .progress { fill: none; stroke: #d7f03a; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; rotate: -90deg;
+  animation: splash-draw 3.4s cubic-bezier(.4, 0, .2, 1) .65s forwards; opacity: .9 }
+.splash .orbit { fill: #edff9d; opacity: 0; animation: splash-fade .5s ease .9s forwards, splash-spin 2.6s linear infinite }
+.splash .orbit path { fill: none; stroke-width: 3; stroke-linecap: round }
+.splash .orbit-b { animation-duration: .5s, 4.2s; animation-direction: normal, reverse; animation-delay: 1.1s, 0s }
+.splash .orbit-c { fill: #d7f03a; animation-duration: .5s, 7s; animation-delay: 1.3s, 0s }
+.splash .disc { scale: 0; animation: splash-pop .8s cubic-bezier(.3, 1.5, .5, 1) .15s forwards }
+.splash .sparks { fill: #d7f03a; opacity: 0; animation: splash-twinkle 1.2s ease-in-out 1.4s infinite alternate }
+.splash-moki { position: absolute; left: 50%; top: 50%; width: 44%; translate: -50% -50%; opacity: 0; transform-origin: 50% 80%;
+  filter: drop-shadow(0 4px 2px #0006); animation: splash-rise .7s cubic-bezier(.3, 1.6, .5, 1) .7s forwards, splash-cheer 1.3s ease-in-out 1.6s 2 }
+.splash-word { font-size: 60px; font-weight: 800; letter-spacing: -.075em; line-height: 1; display: flex; margin-top: 4px }
+.splash-word span { display: inline-block; opacity: 0; translate: 0 18px; animation: splash-letter .55s cubic-bezier(.3, 1.4, .5, 1) forwards }
+.splash-word .dot { color: #d7f03a }
+.splash-motto { font-family: 'Geist Mono Variable', monospace; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: #c9d69a;
+  opacity: 0; animation: splash-fade .8s ease 1.95s forwards }
+.splash.leaving .disc { animation: splash-exit .6s cubic-bezier(.6, 0, .4, 1) forwards; scale: 1 }
+
+@keyframes splash-pop { to { scale: 1 } }
+@keyframes splash-exit { to { scale: 7; opacity: 0 } }
+@keyframes splash-draw { to { stroke-dashoffset: 0 } }
+@keyframes splash-fade { to { opacity: 1 } }
+@keyframes splash-spin { to { transform: rotate(360deg) } }
+@keyframes splash-glow { from { opacity: .35; scale: .92 } to { opacity: 1; scale: 1.06 } }
+@keyframes splash-twinkle { from { opacity: .2 } to { opacity: 1 } }
+@keyframes splash-rise { from { opacity: 0; translate: -50% -10%; scale: .6 } to { opacity: 1; translate: -50% -46%; scale: 1 } }
+@keyframes splash-cheer { 0%, 100% { rotate: 0deg } 30% { rotate: -6deg; scale: 1.04 } 60% { rotate: 5deg } }
+@keyframes splash-letter { to { opacity: 1; translate: 0 0 } }
+
+@media (max-width: 600px) { .splash-word { font-size: 42px } }
+/* Movimento reduzido: logo estático com aparecimento simples (a regra global já remove as animações). */
+.splash.still .disc, .splash.still .splash-moki, .splash.still .splash-word span, .splash.still .splash-motto,
+.splash.still .orbit, .splash.still .sparks, .splash.still .glow { opacity: 1; scale: 1; translate: none }
+.splash.still .splash-moki { translate: -50% -50% }
+.splash.still .ring { stroke-dashoffset: 0 }
+.splash.still .progress { display: none }

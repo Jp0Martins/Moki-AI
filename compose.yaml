@@ -1,0 +1,70 @@
+name: moki-v2
+
+x-local: &local
+  init: true
+  user: "10001:10001"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 80
+  tmpfs:
+    - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+  logging:
+    driver: "local"
+    options: {max-size: "2m", max-file: "2"}
+  restart: "no"
+
+services:
+  api:
+    <<: *local
+    image: moki-v2-api:local
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: infraestrutura/app.Dockerfile
+      target: api
+    depends_on:
+      parser:
+        condition: service_healthy
+    cpus: 2
+    mem_limit: 768m
+    stop_grace_period: 25s
+    ports: ["127.0.0.1:8766:8766"]
+    volumes:
+      - dados:/app/.data
+      - extracao:/run/parser:ro
+    networks: [pesquisa]
+    healthcheck:
+      test: ["CMD", "python", "-B", "-m", "infraestrutura.container", "health"]
+      interval: 15s
+      start_interval: 2s
+      start_period: 10s
+      timeout: 5s
+      retries: 3
+
+  parser:
+    <<: *local
+    image: moki-v2-parser:local
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: infraestrutura/app.Dockerfile
+      target: parser
+    network_mode: none
+    cpus: 1.5
+    mem_limit: 640m
+    volumes:
+      - extracao:/run/moki
+    healthcheck:
+      test: ["CMD", "python", "-IB", "-c", "from pathlib import Path; assert Path('/run/moki/parser.sock').is_socket()"]
+      interval: 20s
+      start_interval: 1s
+      start_period: 8s
+      timeout: 3s
+      retries: 3
+
+networks:
+  pesquisa: {}
+volumes:
+  dados: {}
+  extracao: {}

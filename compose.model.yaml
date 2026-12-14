@@ -1,0 +1,50 @@
+services:
+  api:
+    depends_on:
+      model:
+        condition: service_healthy
+    volumes:
+      - inferencia:/run/model:ro
+    environment:
+      MOKI_MODEL: "1"
+
+  model:
+    image: moki-v2-model:local
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: infraestrutura/model.Dockerfile
+    init: true
+    user: "10001:10001"
+    read_only: true
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 100
+    cpus: 4
+    mem_limit: 5632m
+    memswap_limit: 5632m
+    restart: "no"
+    logging:
+      driver: "local"
+      options: {max-size: "2m", max-file: "2"}
+    tmpfs:
+      - /tmp:size=128m,mode=1777,noexec,nosuid,nodev
+    volumes:
+      - inferencia:/run/moki
+      - type: bind
+        source: ./.local/model/weights
+        target: /app/.local/model/weights
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "-IB", "-c", "from pathlib import Path; assert Path('/run/moki/model.sock').is_socket()"]
+      interval: 20s
+      start_interval: 1s
+      start_period: 60s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  inferencia: {}

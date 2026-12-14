@@ -1,0 +1,5 @@
+# Binários públicos da versão v0.3.38 e hashes publicados junto dos artefatos.
+llama-cpp-python @ https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.38/llama_cpp_python-0.3.38-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl ; platform_machine == "aarch64" \
+    --hash=sha256:ba02704e16b02e2f6f85b0c9b01f6efcb86b8427385f825788493d949a80778a
+llama-cpp-python @ https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.38/llama_cpp_python-0.3.38-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl ; platform_machine == "x86_64" \
+    --hash=sha256:9a27213ff2b65614f3a25d87cf1721829588ed475650e84ded16a8dedb033426

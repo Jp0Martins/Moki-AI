@@ -1,0 +1,246 @@
+/* V3 · missões de inteligência */
+.mission-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 12px }
+.mission-card { display: flex; flex-direction: column; gap: 8px; text-align: left; padding: 16px; border-radius: 11px; border: 1px solid var(--edge); background: var(--surface); min-width: 0 }
+.mission-card:hover { background: var(--raised); border-color: color-mix(in srgb, var(--accent) 40%, var(--edge)) }
+.mission-card > strong { font-size: 16px; letter-spacing: -.01em }
+.mission-card .clamp, .clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--muted) }
+.mission-card-top, .mission-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+.mission-type { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--subtle); font-weight: 600 }
+.mission-stats { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted) }
+.mission-stats b { color: var(--text); font-variant-numeric: tabular-nums }
+.mission-stats .hot b { color: var(--red) }
+.mission-progress { display: grid; gap: 4px }
+.mission-progress small { color: var(--muted) }
+.mission-foot { font-size: 12px; color: var(--subtle); border-top: 1px solid var(--rule); padding-top: 8px; margin-top: auto }
+.mission-foot span:nth-child(2) { flex: 1; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.mission-foot svg { width: 15px; height: 15px }
+progress { accent-color: var(--accent); width: 100%; height: 6px }
+.chip.mission-active, .chip.mission-running { color: var(--accent) }
+.chip.mission-paused { color: var(--amber) }
+.chip.mission-completed { color: var(--green) }
+.chip.mission-blocked, .chip.mission-failed { color: var(--red) }
+.chip.mission-cancelled { color: var(--muted) }
+.chip.sev-high { color: var(--red) } .chip.sev-medium { color: var(--amber) }
+
+.grade { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; font: 600 12px var(--mono); flex: none; color: var(--muted); background: color-mix(in srgb, currentColor 13%, transparent) }
+.grade-A { color: var(--green) } .grade-B { color: var(--blue) } .grade-C { color: var(--amber) }
+.grade-D { color: var(--pink) } .grade-E, .grade-F { color: var(--red) }
+
+.source-grades .source-grade { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 11px 16px; font-size: 12px; color: var(--muted) }
+.source-grade.off { opacity: .55 }
+.source-grade .row-label strong { font-size: 13px; color: var(--text) }
+.asset-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; flex-wrap: wrap }
+.asset-row .row-label { flex: 1 1 260px; display: grid; gap: 2px; min-width: 0 }
+.asset-row code { font: 12px var(--mono); overflow-wrap: anywhere }
+.asset-state { display: grid; place-items: center }
+.asset-state.ok { color: var(--green) } .asset-state.wait { color: var(--amber) }
+.inline-form { display: flex; gap: 8px; flex-wrap: wrap; margin-block: 10px }
+.inline-form input { flex: 1 1 220px }
+
+.mission-dialog .type-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; border: 0; padding: 0 }
+.type-picker legend, .source-picker legend { font-weight: 550; margin-bottom: 6px }
+.type-picker label { display: grid; gap: 2px; padding: 11px 12px; border: 1px solid var(--edge); border-radius: 9px; cursor: pointer; position: relative }
+.type-picker label.on { border-color: var(--accent); background: var(--soft) }
+.type-picker input { position: absolute; opacity: 0; pointer-events: none }
+.type-picker label:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px }
+.type-picker small { color: var(--muted); font-weight: 400; line-height: 1.4 }
+.source-picker { display: flex; flex-wrap: wrap; gap: 6px; border: 0; padding: 0 }
+.source-picker label { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 7px; padding: 5px 9px; border-radius: 8px; border: 1px solid var(--edge); font-size: 12px; cursor: pointer }
+.source-picker label.locked { opacity: .5; cursor: not-allowed }
+.source-picker .grade { width: 18px; height: 18px; font-size: 10px }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px }
+.form-grid.compact { align-items: end }
+.form-grid .check { flex-direction: row !important; align-items: center; gap: 8px }
+.plan-steps { display: grid; gap: 4px; padding-left: 20px; font-size: 13px }
+.plan-steps li span { color: var(--muted); margin-left: 8px }
+.warnings { display: grid; gap: 6px; list-style: none; padding: 0 }
+.warnings li { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--secondary) }
+.warnings svg { color: var(--amber); flex: none; width: 16px; margin-top: 2px }
+
+.mission-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-end }
+.mission-head > div:nth-child(2) { flex: 1 1 320px; min-width: 0 }
+.mission-moki { flex: none; align-self: center; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; position: relative;
+  background: radial-gradient(circle at 50% 62%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%) }
+.mission-moki::before { content: ''; position: absolute; inset: 2px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); opacity: .6 }
+.mission-moki.busy::before { animation: spin 9s linear infinite; border-style: dotted; opacity: 1 }
+.mission-moki .mascot { width: 66px; height: 66px }
+.round-live .mascot { width: 30px; height: 30px }
+.mission-head h1 { font-size: clamp(22px, 3cqw, 30px); letter-spacing: -.03em; display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+.mission-head p { color: var(--muted); max-width: 70ch; margin-top: 4px }
+.mission-head .back { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 8px; color: var(--muted); font-size: 12px }
+.mission-head .back svg { width: 14px }
+.mission-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1px; border: 1px solid var(--edge); border-radius: 11px; overflow: hidden; background: var(--edge) }
+.metric { background: var(--surface); padding: 12px 14px; display: grid; gap: 2px; min-width: 0 }
+.metric small { color: var(--subtle); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; font-weight: 600 }
+.metric strong { font-size: 22px; font-weight: 560; letter-spacing: -.04em; font-variant-numeric: tabular-nums }
+.metric span { font-size: 12px; color: var(--muted) }
+.metric.hot strong { color: var(--red) }
+.round-live { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; background: var(--soft); font-size: 13px; flex-wrap: wrap }
+.round-live progress { flex: 0 1 180px }
+.round-live span { flex: 1 }
+.mission-tabs { overflow-x: auto; justify-content: flex-start; scrollbar-width: none }
+.mission-tabs button { flex: 0 0 auto }
+
+.bluf { padding: 18px 20px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 11px 11px 0 }
+.bluf p { font-size: 15px; line-height: 1.6; margin-top: 6px; max-width: 95ch }
+.brief { padding: 16px 18px; border: 1px dashed var(--edge); border-radius: 11px }
+.brief p + p { margin-top: 8px }
+.judgments { list-style: none; padding: 0; display: grid; gap: 8px }
+.judgments li { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 10px 14px; border-radius: 9px; background: var(--surface); border: 1px solid var(--rule) }
+.judgments small { color: var(--muted) }
+.likely { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--blue) }
+.likely-quase-certo, .likely-muito-provável { color: var(--green) }
+.likely-improvável, .likely-muito-improvável { color: var(--amber) }
+.likely-não-avaliável { color: var(--muted) }
+.requirements { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 10px }
+.requirement { padding: 14px; border-radius: 11px; border: 1px solid var(--edge); background: var(--surface); display: grid; gap: 8px; align-content: start }
+.requirement header { display: flex; gap: 8px; align-items: flex-start }
+.requirement > p { font-size: 13px; color: var(--secondary); overflow-wrap: anywhere }
+.requirement footer { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; color: var(--muted) }
+.req-answered .chip { color: var(--green) } .req-partial .chip { color: var(--amber) } .req-gap .chip { color: var(--red) }
+.gap { display: flex; gap: 6px; font-size: 12px; color: var(--amber) }
+.gap svg { width: 14px; flex: none; margin-top: 2px }
+.gaps { padding-left: 18px; display: grid; gap: 4px; color: var(--secondary); font-size: 13px }
+
+.alerts { list-style: none; padding: 0; display: grid; gap: 6px }
+.alerts li { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 9px 12px; border-radius: 9px; background: var(--surface); border: 1px solid var(--rule); font-size: 13px; overflow-wrap: anywhere }
+.alerts li small { color: var(--muted) }
+.alerts .sev { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em }
+.sev-high .sev { color: var(--red) } .sev-medium .sev { color: var(--amber) } .sev-low .sev { color: var(--blue) } .sev-info .sev { color: var(--muted) }
+.alerts li.sev-high { border-color: color-mix(in srgb, var(--red) 35%, var(--rule)) }
+.refs { display: inline-flex; flex-wrap: wrap; gap: 2px; vertical-align: baseline }
+.ref { font: 500 11px var(--mono); color: var(--accent); padding: 0 2px; border-radius: 4px }
+button.ref:hover { background: var(--soft) }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--edge); border-radius: 11px; background: var(--surface) }
+.intel-table { width: 100%; border-collapse: collapse; font-size: 13px }
+.intel-table th, .intel-table td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top }
+.intel-table thead th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--subtle); font-weight: 600; white-space: nowrap }
+.intel-table tbody th { font-weight: 550 }
+.intel-table tr:last-child > * { border-bottom: 0 }
+.intel-table tr.contradiction th { color: var(--amber) }
+.intel-table .alt { color: var(--muted) }
+.intel-table tr.kev th code { color: var(--red) }
+.intel-table td .chip { margin-left: 6px }
+.ach td { text-align: center }
+.ach tr.diagnostic th { box-shadow: inset 3px 0 var(--accent) }
+.ach .cell { width: 32px; height: 28px; border-radius: 6px; font: 600 12px var(--mono); border: 1px dashed transparent }
+.ach .cell.manual { border-color: currentColor }
+.rating-C { color: var(--green); background: color-mix(in srgb, var(--green) 14%, transparent) }
+.rating-I { color: var(--red); background: color-mix(in srgb, var(--red) 14%, transparent) }
+.rating-N { color: var(--muted) }
+.ach-scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px }
+.ach-score { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--edge); background: var(--surface); display: grid; gap: 4px }
+.ach-score small { color: var(--subtle); font-weight: 600 }
+.ach-score span { font-size: 12px; color: var(--muted) }
+.ach-score.favored { border-color: var(--accent); background: var(--soft) }
+
+.timeline { list-style: none; padding: 0; border-left: 2px solid var(--edge); margin-left: 6px; display: grid; gap: 2px }
+.timeline li { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 10px; padding: 6px 0 6px 16px; position: relative; font-size: 13px }
+.timeline li::before { content: ''; position: absolute; left: -6px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--edge) }
+.timeline time { font: 12px var(--mono); color: var(--muted) }
+.tl-vulnerabilidade::before { background: var(--red) !important } .tl-comunicado::before { background: var(--green) !important }
+.tl-perfil::before { background: var(--accent) !important } .tl-cobertura::before { background: var(--amber) !important }
+.spark { border: 1px solid var(--edge); border-radius: 11px; padding: 12px; background: var(--surface) }
+.spark svg { width: 100%; height: 90px; display: block }
+.spark polyline { stroke: var(--accent) }
+.spark circle { fill: var(--red) }
+.spark figcaption { display: flex; justify-content: space-between; font: 11px var(--mono); color: var(--muted); margin-top: 4px }
+
+.intel-item { gap: 10px }
+.intel-item .num { font: 12px var(--mono); color: var(--muted); min-width: 38px }
+.round { border: 1px solid var(--edge); border-radius: 11px; background: var(--surface); padding: 4px 14px }
+.round summary { display: flex; align-items: center; gap: 10px; padding: 10px 0; cursor: pointer; flex-wrap: wrap }
+.round summary small { color: var(--muted) }
+.round-steps { list-style: none; padding: 0 0 10px; display: grid; gap: 4px; font-size: 13px }
+.round-steps li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 10px; padding: 4px 0; border-top: 1px solid var(--rule) }
+.round-steps small { color: var(--muted) }
+.round-steps .step-failed span { color: var(--amber) }
+.item-text { white-space: pre-wrap; max-height: 40dvh; overflow: auto; font: 12.5px/1.6 var(--mono); background: var(--sidebar); padding: 12px; border-radius: 9px }
+
+.mission-graph { position: relative; border: 1px solid var(--edge); border-radius: 11px; background: var(--surface); overflow: hidden }
+.graph-canvas { height: min(560px, 62dvh) }
+.graph-detail { position: absolute; top: 12px; right: 12px; width: min(300px, 80%); background: var(--raised); border: 1px solid var(--edge); border-radius: 10px; padding: 12px; display: grid; gap: 4px; box-shadow: var(--shadow); font-size: 12px }
+.graph-detail small { color: var(--subtle); text-transform: uppercase; font-weight: 600; letter-spacing: .05em }
+.graph-detail strong { font-size: 15px }
+.graph-detail ul { padding-left: 16px; color: var(--secondary) }
+.chips { display: flex; flex-wrap: wrap; gap: 6px }
+.chips button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--edge); font-size: 12px; color: var(--muted) }
+.chips button[aria-pressed=true] { color: var(--text); background: var(--hover) }
+.chips i { width: 9px; height: 9px; border-radius: 50% }
+.hygiene-doc { display: grid; gap: 8px }
+.hygiene-doc h3 { font-size: 14px }
+
+@media (max-width: 720px) {
+  .judgments li { grid-template-columns: 1fr; gap: 4px }
+  .alerts li { grid-template-columns: 1fr; gap: 2px }
+  .timeline li { grid-template-columns: 1fr; gap: 0 }
+  .source-grades .source-grade { grid-template-columns: auto minmax(0, 1fr) }
+  .source-grades .source-grade > small { grid-column: 2 }
+  .round-steps li { grid-template-columns: 1fr; gap: 0 }
+  .mission-head .actions { width: 100% }
+  .mission-moki { width: 60px; height: 60px }
+  .mission-moki .mascot { width: 46px; height: 46px }
+  .graph-detail { position: static; width: auto; box-shadow: none; border-width: 1px 0 0; border-radius: 0 }
+}
+
+.moki-tip { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 8px; border-radius: 14px; border: 1px solid var(--edge);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%) }
+.moki-tip .mascot { width: 48px; height: 48px }
+.moki-tip p { font-size: 13px; color: var(--muted); margin: 0 }
+.moki-tip strong { color: var(--text) }
+
+/* Dica em balão (ícone i) */
+.hint-i { position: relative; display: inline-flex; vertical-align: middle; margin-left: 5px; color: var(--muted); cursor: help }
+.hint-i > svg { width: 14px; height: 14px }
+.hint-i:hover { color: var(--accent) }
+.hint-i::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 50%; translate: -50% 0; width: max-content; max-width: 260px;
+  padding: 9px 11px; border-radius: 10px; border: 1px solid var(--edge); background: var(--raised); color: var(--text);
+  font-size: 12px; font-weight: 400; line-height: 1.45; letter-spacing: 0; text-transform: none; white-space: normal;
+  box-shadow: 0 10px 28px #0007; opacity: 0; visibility: hidden; transition: opacity .12s ease; z-index: 50; pointer-events: none }
+.hint-i::before { content: ''; position: absolute; bottom: calc(100% + 2px); left: 50%; translate: -50% 0;
+  border: 6px solid transparent; border-top-color: var(--raised); opacity: 0; visibility: hidden; transition: opacity .12s ease; z-index: 51 }
+.hint-i:hover::after, .hint-i:hover::before { opacity: 1; visibility: visible }
+@media (max-width: 640px) { .hint-i::after { max-width: 200px } }
+
+/* Nota amigável e bloco avançado da nova missão */
+.form-note { display: flex; align-items: center; gap: 10px; margin: -2px 0 2px; font-size: 13px; color: var(--muted) }
+.form-note .mascot { width: 30px; height: 30px; flex: none }
+details.advanced { border: 1px solid var(--edge); border-radius: 14px; background: var(--soft) }
+details.advanced > summary { display: flex; align-items: center; gap: 10px; padding: 12px 16px; cursor: pointer; list-style: none; font-weight: 550 }
+details.advanced > summary::-webkit-details-marker { display: none }
+details.advanced > summary small { color: var(--muted); font-weight: 400 }
+details.advanced > summary > svg { margin-left: auto; width: 18px; height: 18px; color: var(--muted); transition: transform .15s ease }
+details.advanced[open] > summary > svg { transform: rotate(90deg) }
+details.advanced > summary:hover { background: var(--raised); border-radius: 14px }
+.advanced-body { display: flex; flex-direction: column; gap: 14px; padding: 4px 16px 16px }
+
+/* Acervo da missão */
+.archive-form { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; padding: 12px; border: 1px solid var(--edge); border-radius: 14px; background: var(--soft) }
+.archive-form input, .archive-form textarea { flex: 1 1 220px; min-width: 160px }
+.archive-kind { display: inline-flex; gap: 6px }
+.archive-kind label { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border: 1px solid var(--edge); border-radius: 10px; cursor: pointer; font-size: 13px; white-space: nowrap }
+.archive-kind label.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent) }
+.archive-kind input { position: absolute; opacity: 0; width: 0; height: 0 }
+.archive-list { display: flex; flex-direction: column; gap: 8px }
+.archive-row { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid var(--edge); border-radius: 12px; background: var(--raised) }
+.archive-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--soft); color: var(--muted); flex: none }
+.archive-icon > svg { width: 17px; height: 17px }
+.archive-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px }
+.archive-main > strong { font-weight: 550 }
+.archive-note { margin: 2px 0 0; font-size: 13px; color: var(--muted); white-space: pre-wrap }
+.archive-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--muted) }
+.archive-meta .chip { display: inline-flex; align-items: center; gap: 4px }
+.archive-meta .chip > svg { width: 12px; height: 12px }
+.chip.origin-ai { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--text) }
+.chip.origin-user { background: var(--soft); color: var(--muted) }
+
+/* Missões agrupadas por projeto na visão global */
+.mission-group { display: flex; flex-direction: column; gap: 12px }
+.mission-group-head { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border: 1px solid var(--edge);
+  border-radius: 12px; background: var(--soft); cursor: pointer; font-weight: 600; text-align: left; color: var(--text) }
+.mission-group-head:hover { background: var(--raised) }
+.mission-group-head small { color: var(--muted); font-weight: 400; margin-left: 2px }
+.mission-group-head > svg:last-child { margin-left: auto; width: 18px; height: 18px; color: var(--muted) }
+.mission-group-head .mark-fallback { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: var(--raised); color: var(--muted) }
+.mission-group-head .mark-fallback > svg { width: 15px; height: 15px }

@@ -1,0 +1,111 @@
+/* Cronologia de um projeto. O eixo muda de publicação para coleta sem mover os filtros. */
+.library {
+  display: grid; gap: 20px; grid-template-columns: minmax(0,1fr);
+  --axis: 44px; --between: 14px;
+}
+.library .heading p { margin-top: 5px }
+.library-counts {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); padding-block: 14px;
+  background: linear-gradient(110deg,var(--soft),transparent 60%),var(--surface);
+  border: 1px solid var(--edge); border-radius: 12px;
+}
+.library-counts div { display: flex; flex-direction: column-reverse; min-width: 0; padding-inline: clamp(14px,2.7cqw,34px); gap: 2px }
+.library-counts div + div { border-left: 1px solid var(--edge) }
+.library-counts dt { color: var(--muted); font-size: 12px }
+.library-counts dd { font-size: 23px; font-weight: 580; line-height: 1.15; letter-spacing: -.04em; font-variant-numeric: tabular-nums }
+.library-counts div:first-child dd { color: var(--accent) }
+.library-criteria { display: grid; gap: 11px; grid-template-columns: minmax(0,1fr) }
+.library-tools { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,195px); gap: 9px }
+.library-tools .btn { padding-inline: 12px }
+.library-tools .btn[aria-expanded=true] { color: var(--accent); border-color: color-mix(in srgb,var(--accent) 35%,var(--edge)) }
+.library-tools .btn span { font: 500 11px/19px var(--mono); color: var(--accent); background: var(--soft); border-radius: 5px; padding-inline: 5px }
+.library-tools .filter { width: 100%; min-width: 0 }
+.library-filters:not([hidden]) {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px 10px; padding: 15px;
+  border: 1px solid var(--edge); border-radius: 11px; background: var(--surface);
+}
+.library-filters label { font-size: 12px; min-width: 0 }
+.library-filters label .filter { font-size: 12px; min-height: 37px; padding-left: 9px }
+.library-filters p { grid-column: 1/-1 }
+.library-summary { gap: 2px 10px; margin-bottom: -4px }
+.library-summary p { font-size: 12px; color: var(--muted) }
+.library-summary .text-link { font-size: 12px; min-height: 24px }
+.library-period h2 {
+  display: flex; gap: 10px; align-items: center; font-size: 14px; font-weight: 560; letter-spacing: -.01em;
+  text-transform: capitalize; margin-bottom: 12px;
+}
+.library-period h2 svg { color: var(--accent); margin-left: calc((var(--axis) - 17px) / 2) }
+.library-period h2::after { content: ''; flex: 1; height: 1px; background: var(--edge); margin-left: 6px }
+.library-period ol { position: relative; isolation: isolate }
+.library-period ol::before {
+  content:''; position: absolute; left: calc(var(--axis) / 2); top: -15px; bottom: 6px;
+  border-left: 1px dashed var(--edge); z-index: -1;
+}
+.library-row { display: grid; grid-template-columns: var(--axis) minmax(0,1fr); gap: var(--between); align-items: start }
+.library-row + .library-row { margin-top: 12px }
+.library-stamp {
+  border: 1px solid var(--edge); background: var(--surface); border-radius: 9px; margin-top: 2px;
+  display: grid; gap: 1px; font: 480 10px/1.2 var(--mono); text-align: center;
+  padding: 7px 1px; color: var(--muted); text-transform: uppercase; font-variant-numeric: tabular-nums;
+}
+.library-stamp b { color: var(--text); font-size: 16px; font-weight: 550 }
+.library-row article { overflow: clip; border-radius: 11px; border: 1px solid var(--edge); background: var(--surface); min-width: 0 }
+.library-row button { width: 100%; border-radius: 0; text-align: left }
+.library-row button:focus-visible { outline-offset: -3px }
+.library-open { display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; padding: 15px 18px 13px }
+.library-open .web-byline { row-gap: 3px }
+.library-open .web-byline svg { margin-left: auto }
+.library-open .web-source-id { min-width: auto }
+.library-title { font-size: 16px; font-weight: 580; line-height: 1.36; letter-spacing: -.02em }
+.library-excerpt { font-size: 13px; color: var(--secondary); line-height: 1.54; -webkit-line-clamp: 2 }
+.library-dates { font-size: 12px; color: var(--muted) }
+.library-open .web-tags { margin-top: 1px }
+.library-open .web-tags:empty { display: none }
+.library-version { color: var(--blue) }
+.library-open:hover { background: var(--raised) }
+.library-open:hover :is(.library-title, .web-byline svg), .library-investigation:hover { color: var(--accent) }
+.library-investigation {
+  display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--rule); font-size: 12px;
+  padding: 10px 18px; min-height: 38px; color: var(--secondary); background: color-mix(in srgb,var(--bg) 42%,transparent);
+}
+.library-investigation svg.lucide { width: 15px; height: 15px }
+.library-investigation svg:last-child { margin-left: auto }
+.library-more { justify-self: center }
+@container board (max-width: 820px) {
+  .library-filters:not([hidden]) { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
+@container board (max-width: 660px) {
+  .library { --axis: 36px; --between: 9px; gap: 16px }
+  .library .heading .actions { display: none }
+  .library-tools { grid-template-columns: minmax(0,1fr) auto }
+  .library-tools .search-field { grid-column: 1/-1 }
+  .library-tools .btn { grid-row: 2; grid-column: 2 }
+  .library-counts div { padding-inline: 6px; align-items: center }
+  .library-counts dt { font-size: 11px; text-align: center }
+  .library-counts dd { font-size: 20px }
+  .library-open { padding: 13px }
+  .library-open .web-byline { font-size: 11px; gap: 3px 7px }
+  .library-open .web-byline svg { display: none }
+  .library-title { font-size: 15px }
+  .library-excerpt { -webkit-line-clamp: 3 }
+  .library-investigation { padding-inline: 13px }
+}
+@container board (max-width: 420px) {
+  .library-counts { padding-block: 12px; align-items: start }
+  .library-counts div { padding-inline: 4px }
+  .library-counts dt { font-size: 10px }
+  .library-filters:not([hidden]) { padding: 12px; gap: 10px 8px }
+  .library-filters label .filter { padding-left: 6px }
+  .library-filters p { font-size: 11px }
+  .library-stamp b { font-size: 14px }
+}
+@container board (max-width: 360px) {
+  .library-filters:not([hidden]) { grid-template-columns: minmax(0,1fr) }
+  .library-tools .btn { padding-inline: 7px }
+  .library-tools .filter { font-size: 12px }
+}
+@media (pointer: coarse) {
+  .library-tools .filter, .library-tools input, .library-filters label .filter { min-height: 42px; font-size: 16px }
+  .library-investigation { min-height: 43px }
+}
+

@@ -1,0 +1,18 @@
+(version 1)
+(allow default)
+(deny network*)
+(deny process-fork)
+(deny mach-lookup (global-name "com.apple.securityd") (global-name "com.apple.securityd.xpc"))
+(deny process-exec)
+(allow process-exec (literal (param "EXE")))
+(deny file-write*)
+(deny file-read-data
+    (subpath "/Users")
+    (subpath "/Volumes")
+    (subpath "/private/tmp")
+    (subpath "/private/var/folders"))
+(allow file-read-data
+    (subpath (param "LIB"))
+    (subpath (param "MODEL"))
+    (subpath (param "PYTHON")))
+(allow file-write* (literal "/dev/null") (subpath (param "SCRATCH")))
